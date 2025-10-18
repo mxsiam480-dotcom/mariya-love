@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>I LOVE YOU JAN ❤️</title>
+  <style>
+    :root{
+      --bg1:#ffdde1; --bg2:#fceaff;
+      --card:#ffffffee;
+      --accent:#ff3b6b;
+    }
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+    body{
+      background: radial-gradient(circle at 10% 10%, #fff7f9 0%, transparent 20%),
+                  linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;padding:24px;
+      overflow:hidden;
+    }
+
+    .stage{
+      width:100%;max-width:920px;height:90vh;display:grid;grid-template-columns:1fr 420px;gap:20px;
+      align-items:center;justify-items:center;
+    }
+
+    /* Responsive */
+    @media (max-width:880px){ .stage{grid-template-columns:1fr;grid-auto-rows:auto;height:100vh;} }
+
+    .left{
+      width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+      pointer-events:none;
+    }
+
+    .phone{
+      width:320px;height:640px;border-radius:30px;background:linear-gradient(180deg,#ffffff,#fff2f8);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);position:relative;overflow:hidden;border:6px solid #ffeef3;
+      display:flex;flex-direction:column;padding:18px;box-sizing:border-box;
+    }
+
+    .screen{
+      background:linear-gradient(180deg,#fff,#fff6fb);
+      flex:1;border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;
+      position:relative;overflow:hidden;
+    }
+
+    /* message bubble */
+    .bubble{
+      width:85%;max-width:260px;margin-left:auto;background:linear-gradient(180deg,#ff6470,#ff2b56);
+      color:white;padding:14px 16px;border-radius:20px;border-bottom-right-radius:4px;
+      box-shadow:0 8px 20px rgba(255,60,100,0.18);
+      transform-origin:center right;opacity:0;
+      animation: slideUp 800ms cubic-bezier(.2,.9,.3,1) forwards 300ms;
+      display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;
+    }
+
+    .from{
+      font-size:12px;opacity:0.9;margin-bottom:6px;color:#622;
+    }
+
+    @keyframes slideUp{
+      from{transform: translateY(30px) scale(.98);opacity:0}
+      to{transform: translateY(0) scale(1);opacity:1}
+    }
+
+    /* big area right */
+    .right{
+      width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    }
+
+    .card{
+      width:100%;background:var(--card);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,0.06);
+      text-align:center;
+    }
+
+    h1{margin:0;font-size:28px;color:#321;font-weight:700}
+    p{color:#5a3b45;margin-top:8px}
+
+    /* heart */
+    .heart-wrap{margin-top:16px;display:flex;gap:18px;align-items:center;justify-content:center}
+    .heart{
+      width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      background:radial-gradient(circle at 30% 20%,#fff7,transparent),linear-gradient(180deg,#ff89a0,#ff2b56);
+      box-shadow:0 8px 30px rgba(255,40,90,0.18);transform:scale(1);animation:pulse 1100ms infinite alternate;
+      display:flex;align-items:center;justify-content:center;color:white;font-size:26px;font-weight:800;
+    }
+    @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+
+    /* typewriter text */
+    .big-text{font-size:34px;font-weight:800;margin-top:18px;line-height:1.05;color:#2b0b1a;min-height:48px}
+    .cursor{display:inline-block;background:#2b0b1a;width:8px;height:34px;margin-left:8px;vertical-align:bottom;animation:blink 900ms steps(2) infinite}
+    @keyframes blink{50%{opacity:0}}
+
+    /* confetti canvas covers whole */
+    canvas#confetti{position:fixed;left:0;top:0;pointer-events:none;z-index:999}
+
+    /* small footer */
+    .hint{font-size:13px;color:#6b4852;margin-top:12px}
+    .btn{
+      margin-top:14px;padding:10px 16px;border-radius:10px;border:0;background:linear-gradient(90deg,#ff4768,#ff2b56);
+      color:white;font-weight:700;cursor:pointer;
+    }
+
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="stage" role="main">
+    <div class="left">
+      <div class="phone" aria-hidden="true">
+        <div style="height:10px;width:60px;background:#ffe6f1;border-radius:8px;margin:0 auto 8px"></div>
+        <div class="screen">
+          <div style="position:absolute;left:14px;top:12px;color:#b33;font-weight:700">WhatsApp</div>
+
+          <!-- small messages above -->
+          <div style="position:absolute;left:16px;top:54px;color:#8a4a58;font-weight:600">Maria</div>
+
+          <!-- message bubble (animated) -->
+          <div style="flex:1;display:flex;align-items:flex-end;justify-content:flex-end;padding-bottom:36px;">
+            <div class="bubble">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M12 21s-7.5-4.35-9-7.5C0 8.25 4.5 4 8.5 5.5 10 6.2 12 9 12 9s2-2.8 3.5-3.5C19.5 4 24 8.25 21 13.5 19.5 16.65 12 21 12 21z" fill="rgba(255,255,255,0.15)"></path></svg>
+              <span id="bubbleText">I love you, Maria ❤️</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="card">
+        <h1>Open this for Maria 💌</h1>
+        <p class="hint">When Maria opens this page she'll see a surprise message with animation.</p>
+
+        <div class="heart-wrap">
+          <div class="heart" aria-hidden>❤</div>
+        </div>
+
+        <div class="big-text" id="mainText" aria-live="polite"></div>
+        <div class="cursor" id="cursor"></div>
+
+        <button class="btn" id="replay">Replay Animation</button>
+        <div class="hint">Tip: Open this link on her phone for the best effect.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --------- Typewriter for main text ----------
+    const fullMessage = "I LOVE YOU JAN ❤️";
+    const mainText = document.getElementById('mainText');
+    const cursor = document.getElementById('cursor');
+    let idx=0, typing;
+
+    function typeOnce(){
+      mainText.textContent = "";
+      idx=0;
+      cursor.style.display = "inline-block";
+      typing = setInterval(()=>{
+        if(idx < fullMessage.length){
+          mainText.textContent += fullMessage[idx++];
+        } else {
+          clearInterval(typing);
+          cursor.style.display = "none";
+          // small heartbeat on big text
+          mainText.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:900,iterations:2});
+          // trigger confetti
+          launchConfetti(120);
+        }
+      },100);
+    }
+
+    // bubble text replace name placeholder if present
+    (function setBubble(){
+      const b = document.getElementById('bubbleText');
+      // If you want to customize name from URL param ?name=...
+      const params = new URLSearchParams(location.search);
+      const name = params.get('name') || 'Maria';
+      b.textContent = `I love you, ${name} ❤️`;
+    })();
+
+    // Replay button
+    document.getElementById('replay').addEventListener('click', ()=>{
+      // bubble anim
+      const bubble = document.querySelector('.bubble');
+      bubble.style.animation = 'none';
+      void bubble.offsetWidth;
+      bubble.style.animation = '';
+      typeOnce();
+      launchConfetti(100);
+    });
+
+    // auto-run once after small delay (let page render)
+    setTimeout(()=>{ typeOnce(); },700);
+
+    // ---------- simple confetti (no external libs) ------------
+    const c = document.getElementById('confetti');
+    const ctx = c.getContext('2d');
+    function resizeCanvas(){ c.width = innerWidth; c.height = innerHeight; }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    let confettiParticles = [];
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+
+    class Particle {
+      constructor(x,y){
+        this.x = x; this.y = y;
+        this.size = rand(6,12);
+        this.color = `hsl(${rand(0,360)},70%,60%)`;
+        this.vx = rand(-6,6);
+        this.vy = rand(-12,-6);
+        this.rotation = rand(0,360);
+        this.rotationSpeed = rand(-6,6);
+        this.gravity = 0.35;
+        this.drag = 0.99;
+      }
+      update(){
+        this.vy += this.gravity;
+        this.vx *= this.drag;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.rotation += this.rotationSpeed;
+      }
+      draw(ctx){
+        ctx.save();
+        ctx.translate(this.x,this.y);
+        ctx.rotate(this.rotation * Math.PI/180);
+        ctx.fillStyle = this.color;
+        ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size*0.6);
+        ctx.restore();
+      }
+    }
+
+    function launchConfetti(count=80){
+      for(let i=0;i<count;i++){
+        const x = rand(innerWidth*0.2, innerWidth*0.8);
+        const y = rand(innerHeight*0.05, innerHeight*0.25);
+        const p = new Particle(x,y);
+        p.vy = rand(-14,-6); p.vx = rand(-8,8);
+        confettiParticles.push(p);
+      }
+      // run for a bit
+      if(!animRunning){ animRunning = true; requestAnimationFrame(loop); }
+    }
+
+    let animRunning = false;
+    function loop(){
+      ctx.clearRect(0,0,c.width,c.height);
+      for(let i=confettiParticles.length-1;i>=0;i--){
+        const p = confettiParticles[i];
+        p.update();
+        p.draw(ctx);
+        if(p.y > innerHeight + 60 || p.x < -100 || p.x > innerWidth+100){
+          confettiParticles.splice(i,1);
+        }
+      }
+      if(confettiParticles.length>0){
+        requestAnimationFrame(loop);
+      } else {
+        animRunning = false;
+      }
+    }
+
+    // Accessibility: if user passes ?autoopen=1 and it's mobile, we can request fullscreen (optional)
+    // Also allow name from URL: ?name=Maria -> bubble uses it already.
+  </script>
+</body>
+</html>
